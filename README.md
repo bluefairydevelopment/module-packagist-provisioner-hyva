@@ -10,7 +10,7 @@ Hyvä theme frontend for `BlueFairy_PackagistProvisioner`. Adds a **My Licences*
 - PHP 8.1 – 8.5
 
 The PHP constraint is enumerated (`~8.1.0 || … || ~8.5.0`) rather than `>=8.1`,
-which admitted PHP 9 and everything after it (M2MAP-280). The range is broad and
+which admitted PHP 9 and everything after it. The range is broad and
 safe because Composer installs only the intersection with your Magento release's
 own PHP requirement — 2.4.9 requires `~8.3.0||~8.4.0||~8.5.0`, so an incoherent
 pair cannot be selected whatever this package says.
@@ -127,7 +127,7 @@ Before accessing the My Licences page the customer must re-enter their password.
 
 ### Renewal
 
-Renewal is a repurchase: the customer buys the package again and the new order extends the licence from whichever is later, its current expiry or the order date (the base package's `ProvisioningService::handleRenewal()`). An active licence with 60 days or fewer remaining shows an *Expiring soon - purchase again to extend* prompt on My Licences. There is no free renewal control; the one that shipped through 1.1.0 issued a full-term licence with no order behind it (M2MAP-619).
+Renewal is a repurchase: the customer buys the package again and the new order extends the licence from whichever is later, its current expiry or the order date (the base package's `ProvisioningService::handleRenewal()`). An active licence with 60 days or fewer remaining shows an *Expiring soon - purchase again to extend* prompt on My Licences. There is no free renewal control; the one that shipped through 1.1.0 issued a full-term licence with no order behind it.
 
 ---
 
