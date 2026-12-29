@@ -21,61 +21,57 @@ pair cannot be selected whatever this package says.
 
 ## Installation
 
-### 1. Add the BlueFairy repository
+### 1. Add the Private Packagist repository for the core module
+
+This companion is free and open source, published on public Packagist. It needs no repository
+configuration and no credentials of its own.
+
+The core module it extends, `bluefairy/module-packagist-provisioner`, is a paid package distributed
+through Private Packagist. It is not on public Packagist, so `composer require` cannot find it until
+the repository and your credentials are configured. If the core module is already installed, this is
+done: go on with step 2. Otherwise run this first, in your Magento project root:
 
 ```bash
-composer config repositories.bluefairy-packagist composer https://bluefairy.repo.packagist.com
+composer config repositories.bluefairy composer \
+    https://bluefairy.repo.packagist.com/<your-repository-slug>/
+composer config --auth http-basic.bluefairy.repo.packagist.com \
+    <your-username> <your-password>
 ```
 
-Or add it directly in `composer.json`:
-
-```json
-{
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://bluefairy.repo.packagist.com"
-        }
-    ]
-}
-```
-
-### 2. Add authentication credentials
-
-Add your token to `auth.json` (in your Magento root or `~/.composer/auth.json`):
+`composer config --auth` writes `auth.json` in the project root. If you prefer to create it by
+hand, it takes this shape:
 
 ```json
 {
     "http-basic": {
         "bluefairy.repo.packagist.com": {
-            "username": "token",
-            "password": "<your-token-from-my-account>"
+            "username": "<your-username>",
+            "password": "<your-password>"
         }
     }
 }
 ```
 
-Or via Composer CLI:
+The credentials email sent with your purchase gives your repository address, which ends in your
+slug, and your username. Your password is your licence token: the email either contains it or links
+to the page where you can copy it.
+
+### 2. Require the packages
 
 ```bash
-composer config --auth http-basic.bluefairy.repo.packagist.com token <your-token>
-```
-
-### 3. Install
-
-Install the core module first if you haven't already:
-
-```bash
+# Core module (paid, from Private Packagist)
 composer require bluefairy/module-packagist-provisioner
+
+# This Hyvä companion (free, from public Packagist)
+composer require bluefairy/module-packagist-provisioner-hyva
 ```
 
-Then install this module:
+### 3. Enable the modules, run setup and compile
 
 ```bash
-composer require bluefairy/module-packagist-provisioner-hyva
-bin/magento setup:upgrade
-bin/magento setup:di:compile
-bin/magento cache:flush
+php bin/magento module:enable BlueFairy_PackagistProvisioner BlueFairy_PackagistProvisionerHyva
+php bin/magento setup:upgrade
+php -d memory_limit=2G bin/magento setup:di:compile
 ```
 
 ### 4. Rebuild your theme's CSS
@@ -85,13 +81,24 @@ This package registers its templates with Hyvä's Tailwind build
 purges every utility class its build has not seen, so until your theme's CSS is
 rebuilt the account pages render with the classes your theme already happens to
 use and nothing more - the token and repository values still fit their row, but
-badges and spacing may look off. From your theme's `web/tailwind` directory:
+badges and spacing may look off. Run your theme's build command, for example
+`npm run build`, in the theme's `web/tailwind` directory:
 
 ```bash
-bin/magento hyva:config:generate
+php bin/magento hyva:config:generate
 cd app/design/frontend/<Vendor>/<theme>/web/tailwind
-npm run build-prod
-bin/magento cache:flush
+npm run build
+```
+
+### 5. Deploy static content and flush the cache
+
+Deploy after the stylesheet has been rebuilt, never before: in production mode the store serves the
+deployed copy. Back in the Magento project root:
+
+```bash
+# Production mode only
+php bin/magento setup:static-content:deploy
+php bin/magento cache:flush
 ```
 
 ---
