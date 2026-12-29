@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- A test checks that the README gives the repository address and login before the first `composer require`, and deploys static content after the theme stylesheet is rebuilt.
 - The test bootstrap now refuses static analysis when any imported
   Factory/Extension class is unresolved, whatever its namespace, names each one and prints
   the `setup:di:compile` fix. The unit suite still synthesises stand-ins. The module itself
