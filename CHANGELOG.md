@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- A test checks that the README gives the repository address and login before the first `composer require`, and deploys static content after the theme stylesheet is rebuilt.
 - The test bootstrap now refuses static analysis when any imported
   Factory/Extension class is unresolved, whatever its namespace, names each one and prints
   the `setup:di:compile` fix. The unit suite still synthesises stand-ins. The module itself
@@ -20,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- The README no longer carries our internal ticket numbers.
+- The installation steps name this package as free on public Packagist, and show how to add the private Composer repository for the paid core module, with your repository slug and your login.
+- The installation steps now enable the modules, and deploy static content after the theme stylesheet is rebuilt.
 - The pre-push hook's header now says it is a client-side check only: `git push --no-verify`, an unwired clone or a tag made on GitHub bypass it. No change to the module.
 
 ## 1.2.3 — 2026-10-28
