@@ -38,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `FEATURES.md` points to the footer as the place for the guest-lookup link, and says to verify it on
-  the rendered storefront page (M2MAP-655)
+  the rendered storefront page
 
 ### Tests
 
@@ -48,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **FEATURES.md described the guest lookup as a working customer journey without
-  saying that nothing links to it.** M2MAP-653. Neither package ships a
+  saying that nothing links to it.** Neither package ships a
   navigation item, footer link or block pointing at
   `/bluefairy/packagist/guestlookup`; the base package's emails are a customer's
   only route. Noted here and cured properly in the base package, whose README
@@ -75,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   while being referenced only as another test's control.
 
 ### Fixed — frozen review round, 2026-09-17
-- **The order-view credentials block had never rendered.** M2MAP-624, HIGH.
+- **The order-view credentials block had never rendered.** HIGH.
   `order/credentials.phtml` read `$block->getData('order_id')` and no layout set
   it, so `getLicencesForOrder(0)` was always empty. The view model now reads the
   registry's `current_order` - what Magento's own order-view blocks read, and the
@@ -83,7 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   would let a customer render another customer's credentials. Three tests, one of
   them pinning the template to the view model and away from the request.
 - **Every "view your token in My Licences" route landed on a page with no
-  token.** M2MAP-632, HIGH. The credentials emails, the Verify redirect and the
+  token.** HIGH. The credentials emails, the Verify redirect and the
   dashboard's own link all go to My Licences; this theme's page deliberately
   showed none. It now shows the masked token with Reveal/Copy and the repository
   URL for ACTIVE licences after step-up, as Luma's always has.
@@ -101,22 +101,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer lists a View Credentials link and a Renew button the page does not
   have.
 - **The base classes this package constructs are held to their signatures.**
-  M2MAP-649. `GuestLookupService::lookup()`, `TokenReleaseService::release()`
+  `GuestLookupService::lookup()`, `TokenReleaseService::release()`
   and `StepUpSession::isVerified()` are called under a `^1.1` constraint;
   `TheBaseContractThisPackageConstructsTest` asserts each signature and the
   base's new `@api` marker, with a class this package does not construct as
   the control.
 - **The "credentials unavailable" copy names the STORE's support address,
-  not Blue Fairy's.** M2MAP-639, with the base package: the dashboard block,
+  not Blue Fairy's.** With the base package: the dashboard block,
   the guest lookup and the order-page view model read the store's Customer
   Support contact through the base's `SupportContact` view model / `Config`.
   The order-page messages also reference the order NUMBER rather than its
-  entity id (M2MAP-630's rule, missed here).
-- **The dashboard block printed the raw expiry column.** M2MAP-648 (c). It
+  entity id (the base package's rule, missed here).
+- **The dashboard block printed the raw expiry column.** It
   now renders through the base package's `ExpiryDate::format()`, the same
   "17 Sep 2027" as My Licences and the emails.
 - **The Hyvä guest lookup showed nothing for an EXPIRED or REVOKED licence.**
-  M2MAP-648 (b). Only ACTIVE, PENDING and FAILED had branches; the Luma
+  Only ACTIVE, PENDING and FAILED had branches; the Luma
   template said "Credentials unavailable" for everything else. One branch now
   covers every state that is not ACTIVE or PENDING.
 - **The token and repository values on My Licences no longer push the Copy
@@ -126,12 +126,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that has not rebuilt yet rendered the full URL and clipped the button. An
   inline `max-width` now backs the class. README gains step 4, *Rebuild your
   theme's CSS*, which no version had asked for.
-- **The free storefront Renew button removed** with the base package's
-  M2MAP-619; a repurchase prompt replaces it. The dashboard block's link, which
+- **The free storefront Renew button removed** with the base package's;
+  a repurchase prompt replaces it. The dashboard block's link, which
   read "Manage licences and renewals", now reads "Manage licences" - the page it
   points at manages no renewals any more.
 - README corrected in six places: the dashboard block is titled *My Licences*,
-  not *My Extensions* (M2MAP-268); the base constraint is `^1.1`; the step-up
+  not *My Extensions*; the base constraint is `^1.1`; the step-up
   window is 15 minutes, not the browser session; the dashboard lists every
   status; the token IS shown on My Licences; troubleshooting says licences attach
   by customer account, not by email. `phpcs.xml.dist`'s description named the
@@ -141,8 +141,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   control against the base package's release service).
 
 ### Added
-- **The Tailwind `@source` line is pinned.** M2MAP-609 (per-module child of
-  M2MAP-474). Every utility class in this package's five templates reaches the
+- **The Tailwind `@source` line is pinned.**
+  Every utility class in this package's five templates reaches the
   compiled stylesheet through one line in `view/frontend/tailwind/module.css`,
   and nothing checked it was there - module-jira-hyva shipped that file as
   comment only and lost 39 of 110 class rules with no error anywhere.
@@ -155,7 +155,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/**/` inside a glob survives. Mutations: blanking the directive, and hiding
   it inside a `/* */` comment, each redden two tests.
 
-- **A tag push now runs the package gates and refuses on red.** M2MAP-594.
+- **A tag push now runs the package gates and refuses on red.**
   `.githooks/pre-push` is the base package's hook verbatim: on a `refs/tags/*`
   push it runs `composer validate`, phpunit, phpcs (warnings fatal) and phpstan
   against `MAGENTO_ROOT` and refuses on the first non-zero exit, or outright
@@ -167,7 +167,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ⚠ Licence
 - **This package declared `proprietary` in composer.json and shipped the Open
-  Software License v3.0 as `LICENSE.md`.** M2MAP-489. The file a merchant
+  Software License v3.0 as `LICENSE.md`.** The file a merchant
   receives IS the licence they hold, so every release to 1.1.0 handed them an
   open-source grant - the right to modify and redistribute - that contradicted
   the declaration. Replaced with `LICENSE.txt`, the Blue Fairy Development EULA
@@ -200,13 +200,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   apart. Under `^1.0`, Composer was free to resolve base 1.0.0 alongside this
   package and produce a fatal on a class that is not there.
 - **`composer.json` description no longer advertises a "My Extensions tab".**
-  M2MAP-268 removed that tab; the account page is **My Licences**. The
+  That tab was removed; the account page is **My Licences**. The
   description is the text Packagist shows on the package page, so it was a
   customer-visible claim about a feature that had been deleted.
 
 
 ### Changed
-- **The PHP constraint is bounded** (M2MAP-280). `composer.json` said `>=8.1`
+- **The PHP constraint is bounded**. `composer.json` said `>=8.1`
   and the README said "PHP 8.1+"; both agreed, which is why it never looked
   wrong. `>=8.1` admits PHP 9 and every version after it.
 
@@ -217,7 +217,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   this package declares. README updated in the same change.
 
 ### Removed
-- **The shadow `1.0.0` tag** (M2MAP-256). This repository carried **both**
+- **The shadow `1.0.0` tag**. This repository carried **both**
   `1.0.0` (`3e66f22`) and `v1.0.0` (`16de872`), tagged six days apart. Composer
   normalises the two spellings to the same version, so two different trees
   claimed to be the same release. Private Packagist resolved it in favour of
@@ -243,7 +243,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with a known-colliding list. Proven: stubbing `collisions()` to return `[]`
   leaves the real check green and fails only the control.
 
-- **`hyva_default.xml` is gone; its only directive was a no-op** (M2MAP-292). It
+- **`hyva_default.xml` is gone; its only directive was a no-op**. It
   removed a nav block called `customer-account-link-license-extensions`,
   described as a duplicate added by `Blue_LicenseDelivery`. **Nothing has ever
   declared that name** — the only occurrence anywhere in the Magento install was
@@ -265,8 +265,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   how its presence was confirmed.
 
 ### Changed
-- **Both view models now call the base package's `TokenReleaseService`**
-  (M2MAP-269). The ACTIVE-only rule, the null-token check and the
+- **Both view models now call the base package's `TokenReleaseService`**.
+  The ACTIVE-only rule, the null-token check and the
   degrade-to-empty-string on a decryption failure were implemented inline here,
   twice, and twice more in the base package. Nothing forced the four to agree,
   so one theme could release a token the other correctly withheld.
@@ -286,9 +286,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **The dashboard block now carries the link to My Licences that README
-  promises** (M2MAP-282). README.md has always described this block as
+  promises**. README.md has always described this block as
   "listing all active licences with status badges and a link through to the
-  full My Licences page", and it never had one. M2MAP-260 added a link — but
+  full My Licences page", and it never had one. The password re-entry gate added
+  a link — but
   **only on the branch where the customer has not re-authenticated**, so the
   documented link existed in exactly the state where the customer was going to
   be redirected anyway, and was absent in the state the README describes.
@@ -305,7 +306,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   **And the block was named after a page that does not exist.** Its title said
   "My Extensions"; the page title, the account-navigation entry and every email
-  the base package sends say "My Licences" (M2MAP-268). Renamed here and in
+  the base package sends say "My Licences". Renamed here and in
   README.md.
 
   `Test/Unit/Package/DashboardBlockReachesTheLicencesPageTest.php` asserts the
@@ -324,8 +325,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   separately rather than deleted here.
 
 ### Security
-- **The Packagist token is no longer shown without password re-entry**
-  (M2MAP-260). The base package refuses to release a token until the customer
+- **The Packagist token is no longer shown without password re-entry**.
+  The base package refuses to release a token until the customer
   re-authenticates — `Controller/Account/Licences.php` redirects unless
   `StepUpSession::isVerified()`. This companion showed the same decrypted token
   with **no gate at all**, on two pages the base package places no block on:
@@ -373,7 +374,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Changed
-- **The Hyvä requirement is `^1.1.15` instead of `*`** (M2MAP-252). The floor is
+- **The Hyvä requirement is `^1.1.15` instead of `*`**. The floor is
   measured, not guessed — a guessed floor refuses installs that work, which is
   worse than none.
 
@@ -410,8 +411,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `composer validate` is clean.
 
 ### Added
-- **The in-package method-resolution check, scoped to both namespaces**
-  (M2MAP-238) — `Test/Unit/Package/InPackageMethodCallsResolveTest.php`.
+- **The in-package method-resolution check, scoped to both namespaces** —
+  `Test/Unit/Package/InPackageMethodCallsResolveTest.php`.
 
   Same check as the base package's, for the same shipped defect: a method called
   on a service that does not have it parses fine, installs fine, and raises
@@ -427,7 +428,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `GuestLookupService` was named by file, line and type, and the suite returned
   to green when it was removed. Suite is now **28 tests, exit 0**.
 
-- **Gates, and the tests to run through them** (M2MAP-240). This package shipped
+- **Gates, and the tests to run through them**. This package shipped
   with none: no `phpunit.xml.dist`, no `phpstan.neon.dist`, and `phpcs` could not
   even be pointed at it. Every claim ever made about it had been made through a
   browser.
@@ -521,7 +522,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Hyvä templates for `/customer/account/licences` and
-  `/customer/account/verify`** (M2MAP-242). This package supplied templates for
+  `/customer/account/verify`**. This package supplied templates for
   the dashboard, the order view and the guest lookup, but nothing for those two
   — so a Hyvä shopper got the BASE package's Luma templates there. Worse than a
   markup mismatch: those templates are written in Tailwind classes, and the
